@@ -1,0 +1,174 @@
+name: Build v2raySM APK
+
+# Builds the signed Play-flavor release APKs of v2raySM.
+# The signing key is the committed file v2raysm.keystore at the repository root, so every
+# build is signed with the same key and updates install over the previous version.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+      - main
+
+# contents: write lets the last step publish a short diagnostics report to the ci-logs branch.
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NDK_VERSION: '30.0.16248370'
+      KEYSTORE_PASSWORD: v2raysm123
+      KEY_ALIAS: v2raysm
+      KEY_PASSWORD: v2raysm123
+      CI_LOG: /tmp/ci-log.txt
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v7
+      with:
+        submodules: 'recursive'
+        fetch-depth: '0'
+        persist-credentials: false
+
+    - name: Apply v2raySM source changes
+      id: apply
+      shell: bash
+      run: |
+        # Use the highest-versioned v2raySM-source-changes-<version>.zip in the repository root.
+        ZIP=$(ls v2raySM-source-changes-*.zip v2raySM-source-changes.zip 2>/dev/null | sort -V | tail -n 1)
+        if [ -n "$ZIP" ]; then
+          echo "Applying $ZIP" | tee -a "$CI_LOG"
+          unzip -o "$ZIP" 2>&1 | tail -n 5 | tee -a "$CI_LOG"
+          echo "v2raySM changes applied ($ZIP)" | tee -a "$CI_LOG"
+        else
+          echo "no v2raySM-source-changes-*.zip found in the repository root" | tee -a "$CI_LOG"
+          exit 1
+        fi
+
+    - name: Setup Android SDK
+      uses: android-actions/setup-android@v4
+      with:
+        log-accepted-android-sdk-licenses: false
+        cmdline-tools-version: '14742923'
+        packages: 'platforms;android-37.1 build-tools;37.0.0 platform-tools'
+
+    - name: Install NDK
+      id: ndk
+      shell: bash
+      run: |
+        echo "y" | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+          --channel=0 \
+          --install "ndk;$NDK_VERSION" 2>&1 | tail -n 30 | tee -a "$CI_LOG"
+        echo "NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> $GITHUB_ENV
+
+    - name: Restore cached libhevtun
+      id: cache-libhevtun-restore
+      uses: actions/cache/restore@v6
+      with:
+        path: ${{ github.workspace }}/libs
+        key: libhevtun-${{ runner.os }}-${{ env.NDK_HOME }}-${{ hashFiles('.git/modules/hev-socks5-tunnel/HEAD') }}-${{ hashFiles('compile-hevtun.sh') }}
+
+    - name: Build libhevtun
+      id: hev
+      if: steps.cache-libhevtun-restore.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        bash compile-hevtun.sh 2>&1 | tail -n 80 | tee -a "$CI_LOG"
+
+    - name: Save libhevtun
+      if: steps.cache-libhevtun-restore.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: ${{ github.workspace }}/libs
+        key: libhevtun-${{ runner.os }}-${{ env.NDK_HOME }}-${{ hashFiles('.git/modules/hev-socks5-tunnel/HEAD') }}-${{ hashFiles('compile-hevtun.sh') }}
+
+    - name: Copy libhevtun
+      id: copyhev
+      run: |
+        cp -r ${{ github.workspace }}/libs ${{ github.workspace }}/V2rayNG/app
+
+    - name: Fetch AndroidLibXrayLite tag
+      id: tag
+      run: |
+        pushd AndroidLibXrayLite
+        CURRENT_TAG=$(git describe --tags --abbrev=0)
+        echo "Current tag in this repo: $CURRENT_TAG"
+        echo "CURRENT_TAG=$CURRENT_TAG" >> $GITHUB_ENV
+        popd
+
+    - name: Download libv2ray
+      id: aar
+      uses: robinraju/release-downloader@v1.13
+      with:
+        repository: '2dust/AndroidLibXrayLite'
+        tag: ${{ env.CURRENT_TAG }}
+        fileName: 'libv2ray.aar'
+        out-file-path: V2rayNG/app/libs/
+
+    - name: Setup Java
+      uses: actions/setup-java@v6
+      with:
+        distribution: 'temurin'
+        java-version: '21'
+
+    - name: Run unit tests
+      id: tests
+      # A failing test must not block the APK; check this step's result separately.
+      continue-on-error: true
+      shell: bash
+      run: |
+        cd ${{ github.workspace }}/V2rayNG
+        echo "sdk.dir=${ANDROID_HOME}" > local.properties
+        chmod 755 gradlew
+        ./gradlew :app:testPlaystoreDebugUnitTest -PNDK_VERSION="$NDK_VERSION" 2>&1 | tail -n 150 | tee -a "$CI_LOG"
+
+    - name: Build APK
+      id: build
+      shell: bash
+      run: |
+        cd ${{ github.workspace }}/V2rayNG
+        ./gradlew licenseFdroidReleaseReport -PNDK_VERSION="$NDK_VERSION" 2>&1 | tail -n 60 | tee -a "$CI_LOG"
+        ./gradlew assemblePlaystoreRelease -PNDK_VERSION="$NDK_VERSION" \
+          -Pandroid.injected.signing.store.file=${{ github.workspace }}/v2raysm.keystore \
+          -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+          -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+          -Pandroid.injected.signing.key.password="$KEY_PASSWORD" 2>&1 | tail -n 250 | tee -a "$CI_LOG"
+
+    - name: Upload arm64-v8a APK
+      uses: actions/upload-artifact@v7
+      if: ${{ success() }}
+      with:
+        name: v2raySM-arm64-v8a
+        path: ${{ github.workspace }}/V2rayNG/app/build/outputs/apk/*/release/*arm64-v8a*.apk
+
+    - name: Upload universal APK
+      uses: actions/upload-artifact@v7
+      if: ${{ success() }}
+      with:
+        name: v2raySM-universal
+        path: ${{ github.workspace }}/V2rayNG/app/build/outputs/apk/*/release/*universal*.apk
+
+    - name: Publish diagnostics to the ci-logs branch
+      if: always()
+      shell: bash
+      env:
+        STEPS_JSON: ${{ toJSON(steps) }}
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set +e
+        mkdir -p /tmp/diag
+        printf '%s\n' "$STEPS_JSON" > /tmp/diag/steps.json
+        [ -f "$CI_LOG" ] && cp "$CI_LOG" /tmp/diag/log-tail.txt
+        ls -la V2rayNG/app/build/outputs/apk/*/release/ > /tmp/diag/apk-list.txt 2>&1
+        echo "run ${{ github.run_id }} commit ${{ github.sha }}" > /tmp/diag/info.txt
+        cd /tmp/diag
+        git init -q
+        git checkout -q -b ci-logs
+        git config user.name "ci"
+        git config user.email "ci@users.noreply.github.com"
+        git add -A
+        git commit -q -m "CI diagnostics for run ${{ github.run_id }}"
+        git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-logs
