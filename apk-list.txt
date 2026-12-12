@@ -1,0 +1,10 @@
+total 213000
+drwxr-xr-x 3 runner runner     4096 Dec 12 04:46 .
+drwxr-xr-x 3 runner runner     4096 Dec 12 04:46 ..
+drwxr-xr-x 4 runner runner     4096 Dec 12 04:46 baselineProfiles
+-rw-r--r-- 1 runner runner     2408 Dec 12 04:46 output-metadata.json
+-rw-r--r-- 1 runner runner 34806983 Dec 12 04:46 v2rayNG_2.4.5-sm8_arm64-v8a.apk
+-rw-r--r-- 1 runner runner 35390237 Dec 12 04:46 v2rayNG_2.4.5-sm8_armeabi-v7a.apk
+-rw-r--r-- 1 runner runner 75535628 Dec 12 04:46 v2rayNG_2.4.5-sm8_universal.apk
+-rw-r--r-- 1 runner runner 36446633 Dec 12 04:46 v2rayNG_2.4.5-sm8_x86.apk
+-rw-r--r-- 1 runner runner 35901734 Dec 12 04:46 v2rayNG_2.4.5-sm8_x86_64.apk

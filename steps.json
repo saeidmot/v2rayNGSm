@@ -1,0 +1,55 @@
+{
+  "apply": {
+    "outputs": {},
+    "outcome": "success",
+    "conclusion": "success"
+  },
+  "ndk": {
+    "outputs": {},
+    "outcome": "success",
+    "conclusion": "success"
+  },
+  "cache-libhevtun-restore": {
+    "outputs": {
+      "cache-primary-key": "libhevtun-Linux-/usr/local/lib/android/sdk/ndk/30.0.16248370-f34596e189e609991d05e8e634dbfda18783171925abc8711c3dfe203d6c2140-95b44ad112c361ec7677ef8155beb2415aea8328c92b236c0fba899ad80072f9",
+      "cache-matched-key": "libhevtun-Linux-/usr/local/lib/android/sdk/ndk/30.0.16248370-f34596e189e609991d05e8e634dbfda18783171925abc8711c3dfe203d6c2140-95b44ad112c361ec7677ef8155beb2415aea8328c92b236c0fba899ad80072f9",
+      "cache-hit": "true"
+    },
+    "outcome": "success",
+    "conclusion": "success"
+  },
+  "hev": {
+    "outputs": {},
+    "outcome": "skipped",
+    "conclusion": "skipped"
+  },
+  "copyhev": {
+    "outputs": {},
+    "outcome": "success",
+    "conclusion": "success"
+  },
+  "tag": {
+    "outputs": {},
+    "outcome": "success",
+    "conclusion": "success"
+  },
+  "aar": {
+    "outputs": {
+      "tag_name": "v26.12.2",
+      "release_name": "",
+      "downloaded_files": "[\"/home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/libs/libv2ray.aar\"]"
+    },
+    "outcome": "success",
+    "conclusion": "success"
+  },
+  "tests": {
+    "outputs": {},
+    "outcome": "success",
+    "conclusion": "success"
+  },
+  "build": {
+    "outputs": {},
+    "outcome": "success",
+    "conclusion": "success"
+  }
+}

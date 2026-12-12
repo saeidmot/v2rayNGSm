@@ -1,0 +1,198 @@
+Applying v2raySM-source-changes-2.4.5-sm8.zip
+  inflating: V2rayNG/app/src/main/res/values-zh-rTW/strings.xml  
+  inflating: V2rayNG/app/src/main/res/xml/shortcuts.xml  
+  inflating: V2rayNG/app/src/test/java/com/v2ray/ang/handler/AutoSelectManagerTest.kt  
+  inflating: V2rayNG/app/src/test/java/com/v2ray/ang/ui/main/MainImportMenuTest.kt  
+  inflating: V2rayNG/app/src/test/java/com/v2ray/ang/ui/main/ServerGroupUiStateTest.kt  
+v2raySM changes applied (v2raySM-source-changes-2.4.5-sm8.zip)
+Loading package information...                                                  Loading local repository...                                                     [                                       ] 3% Loading local repository...        [                                       ] 3% Fetch remote repository...         [=                                      ] 3% Fetch remote repository...         [=                                      ] 4% Fetch remote repository...         [=                                      ] 5% Fetch remote repository...         [==                                     ] 5% Fetch remote repository...         [==                                     ] 6% Fetch remote repository...         [==                                     ] 7% Fetch remote repository...         [==                                     ] 7% Computing updates...               [===                                    ] 8% Computing updates...               [===                                    ] 10% Computing updates...              [=======================================] 100% Computing updates...             
+
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.9.3-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%............80%.............90%.............100%
+
+Welcome to Gradle 9.9.3!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.3/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :app:preBuild UP-TO-DATE
+> Task :app:prePlaystoreDebugBuild UP-TO-DATE
+> Task :app:generatePlaystoreDebugBuildConfig
+> Task :app:extractPlaystoreDebugSupportedLocales
+> Task :app:mapPlaystoreDebugSourceSetPaths
+> Task :app:generatePlaystoreDebugResources
+> Task :app:generatePlaystoreDebugLocaleConfig
+> Task :app:processPlaystoreDebugNavigationResources
+> Task :app:packagePlaystoreDebugResources
+> Task :app:javaPreCompilePlaystoreDebug
+> Task :app:parsePlaystoreDebugLocalResources
+> Task :app:checkPlaystoreDebugAarMetadata
+> Task :app:compilePlaystoreDebugNavigationResources
+> Task :app:generatePlaystoreDebugRFile
+> Task :app:mergePlaystoreDebugResources
+> Task :app:createPlaystoreDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksPlaystoreDebug
+> Task :app:processPlaystoreDebugMainManifest
+> Task :app:processPlaystoreDebugManifest
+> Task :app:prePlaystoreDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompilePlaystoreDebugUnitTest
+> Task :app:processPlaystoreDebugManifestForPackage
+> Task :app:processPlaystoreDebugResources
+> Task :app:compilePlaystoreDebugKotlin
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/handler/SettingsManager.kt:518:25 'var pinSHA256: String?' is deprecated. Use pinnedCA256.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/handler/SettingsManager.kt:521:43 'var pinSHA256: String?' is deprecated. Use pinnedCA256.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/handler/SettingsManager.kt:522:21 'var pinSHA256: String?' is deprecated. Use pinnedCA256.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/handler/SettingsManager.kt:540:25 'var proxyChainProfiles: String?' is deprecated. Use proxyChainProfileList.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/handler/SettingsManager.kt:543:53 'var proxyChainProfiles: String?' is deprecated. Use proxyChainProfileList.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/handler/SettingsManager.kt:547:21 'var proxyChainProfiles: String?' is deprecated. Use proxyChainProfileList.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/service/AutoSelectWorkerService.kt:164:23 'val allNetworks: Array<(out) Network!>' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/service/DialerNativeService.kt:165:13 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/BackupActivity.kt:279:36 'fun interface VisualTransformation : Any' is deprecated. The TextField flavors that use VisualTransformation are deprecated. Please refer to OutputTransformation.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/RoutingSettingActivity.kt:308:43 Elvis operator (?:) always returns the left operand of non-nullable type 'Boolean'.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/compose/Dialog.kt:125:31 'fun interface VisualTransformation : Any' is deprecated. The TextField flavors that use VisualTransformation are deprecated. Please refer to OutputTransformation.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/compose/Dialog.kt:125:54 'fun interface VisualTransformation : Any' is deprecated. The TextField flavors that use VisualTransformation are deprecated. Please refer to OutputTransformation.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/compose/SettingsItem.kt:163:44 'fun interface VisualTransformation : Any' is deprecated. The TextField flavors that use VisualTransformation are deprecated. Please refer to OutputTransformation.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/ServerCustomConfigActivity.kt:158:44 Unnecessary safe call on a receiver of non-null type 'ProfileItem'.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/ServerCustomConfigActivity.kt:160:38 Unnecessary safe call on a receiver of non-null type 'ProfileItem'.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/ServerCustomConfigActivity.kt:161:42 Unnecessary safe call on a receiver of non-null type 'ProfileItem'.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/ServerCustomConfigActivity.kt:369:29 Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/ServerGroupActivity.kt:281:29 Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/ServerProxyChainActivity.kt:249:29 Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/tv/assets/TvUserAssetScreen.kt:146:92 Unused return value of 'invoke'.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/tv/compose/DpadFocus.kt:292:13 Unused return value of 'invoke'.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/tv/main/TvProfileGroup.kt:116:17 'when' is exhaustive so 'else' is redundant here.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/tv/main/TvProfileGroup.kt:178:49 Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/tv/main/TvProfileGroup.kt:269:113 Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/util/HttpUtil.kt:131:37 Unnecessary safe call on a receiver of non-null type 'ResponseBody'.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/util/HttpUtil.kt:214:45 Unnecessary safe call on a receiver of non-null type 'ResponseBody'.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/util/HttpUtil.kt:310:42 Elvis operator (?:) always returns the left operand of non-nullable type 'ResponseBody'.
+
+> Task :app:compilePlaystoreDebugJavaWithJavac
+> Task :app:compressPlaystoreDebugJavaRes
+> Task :app:bundlePlaystoreDebugClassesToCompileJar
+> Task :app:bundlePlaystoreDebugClassesToRuntimeJar
+> Task :app:compilePlaystoreDebugUnitTestKotlin
+> Task :app:compilePlaystoreDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compressPlaystoreDebugUnitTestJavaRes
+> Task :app:extractPlaystoreDebugUnitTestJavaRes
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :app:testPlaystoreDebugUnitTest
+
+[Incubating] Problems report is available at: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 3m
+29 actionable tasks: 29 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.3/userguide/configuration_cache_enabling.html
+
+> Task :app:licenseFdroidReleaseReport
+Wrote CSV report to file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/build/reports/licenses/licenseFdroidReleaseReport.csv.
+Wrote HTML report to file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/build/reports/licenses/licenseFdroidReleaseReport.html.
+Copied HTML report to file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/assets/open_source_licenses.html.
+Wrote JSON report to file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/build/reports/licenses/licenseFdroidReleaseReport.json.
+Wrote Text report to file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/build/reports/licenses/licenseFdroidReleaseReport.txt.
+
+BUILD SUCCESSFUL in 11s
+1 actionable task: 1 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.3/userguide/configuration_cache_enabling.html
+> Task :app:preBuild UP-TO-DATE
+> Task :app:prePlaystoreReleaseBuild UP-TO-DATE
+> Task :app:mergePlaystoreReleaseJniLibFolders
+> Task :app:mergePlaystoreReleaseArtProfile
+> Task :app:mergePlaystoreReleaseNativeLibs
+> Task :app:checkPlaystoreReleaseDuplicateClasses
+> Task :app:stripPlaystoreReleaseDebugSymbols
+> Task :app:generatePlaystoreReleaseBuildConfig
+> Task :app:extractPlaystoreReleaseSupportedLocales
+> Task :app:mapPlaystoreReleaseSourceSetPaths
+> Task :app:generatePlaystoreReleaseResources
+> Task :app:processPlaystoreReleaseNavigationResources
+> Task :app:javaPreCompilePlaystoreRelease
+> Task :app:expandPlaystoreReleaseL8ArtProfileWildcards
+> Task :app:compilePlaystoreReleaseNavigationResources
+> Task :app:createPlaystoreReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksPlaystoreRelease
+> Task :app:generatePlaystoreReleaseLocaleConfig
+> Task :app:checkPlaystoreReleaseAarMetadata
+> Task :app:extractPlaystoreReleaseNativeSymbolTables
+> Task :app:processPlaystoreReleaseMainManifest
+> Task :app:packagePlaystoreReleaseResources
+> Task :app:parsePlaystoreReleaseLocalResources
+> Task :app:generatePlaystoreReleaseRFile
+> Task :app:processPlaystoreReleaseManifest
+> Task :app:mergePlaystoreReleaseResources
+> Task :app:processPlaystoreReleaseManifestForPackage
+> Task :app:desugarPlaystoreReleaseFileDependencies
+> Task :app:mergePlaystoreReleaseStartupProfile
+> Task :app:processPlaystoreReleaseResources
+> Task :app:mergePlaystoreReleaseNativeDebugMetadata
+> Task :app:compilePlaystoreReleaseKotlin
+> Task :app:mergeExtDexPlaystoreRelease
+
+> Task :app:compilePlaystoreReleaseKotlin
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/handler/SettingsManager.kt:518:25 'var pinSHA256: String?' is deprecated. Use pinnedCA256.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/handler/SettingsManager.kt:521:43 'var pinSHA256: String?' is deprecated. Use pinnedCA256.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/handler/SettingsManager.kt:522:21 'var pinSHA256: String?' is deprecated. Use pinnedCA256.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/handler/SettingsManager.kt:540:25 'var proxyChainProfiles: String?' is deprecated. Use proxyChainProfileList.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/handler/SettingsManager.kt:543:53 'var proxyChainProfiles: String?' is deprecated. Use proxyChainProfileList.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/handler/SettingsManager.kt:547:21 'var proxyChainProfiles: String?' is deprecated. Use proxyChainProfileList.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/service/AutoSelectWorkerService.kt:164:23 'val allNetworks: Array<(out) Network!>' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/service/DialerNativeService.kt:165:13 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/BackupActivity.kt:279:36 'fun interface VisualTransformation : Any' is deprecated. The TextField flavors that use VisualTransformation are deprecated. Please refer to OutputTransformation.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/RoutingSettingActivity.kt:308:43 Elvis operator (?:) always returns the left operand of non-nullable type 'Boolean'.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/compose/Dialog.kt:125:31 'fun interface VisualTransformation : Any' is deprecated. The TextField flavors that use VisualTransformation are deprecated. Please refer to OutputTransformation.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/compose/Dialog.kt:125:54 'fun interface VisualTransformation : Any' is deprecated. The TextField flavors that use VisualTransformation are deprecated. Please refer to OutputTransformation.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/compose/SettingsItem.kt:163:44 'fun interface VisualTransformation : Any' is deprecated. The TextField flavors that use VisualTransformation are deprecated. Please refer to OutputTransformation.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/ServerCustomConfigActivity.kt:158:44 Unnecessary safe call on a receiver of non-null type 'ProfileItem'.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/ServerCustomConfigActivity.kt:160:38 Unnecessary safe call on a receiver of non-null type 'ProfileItem'.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/ServerCustomConfigActivity.kt:161:42 Unnecessary safe call on a receiver of non-null type 'ProfileItem'.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/ServerCustomConfigActivity.kt:369:29 Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/ServerGroupActivity.kt:281:29 Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/ServerProxyChainActivity.kt:249:29 Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/tv/assets/TvUserAssetScreen.kt:146:92 Unused return value of 'invoke'.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/tv/compose/DpadFocus.kt:292:13 Unused return value of 'invoke'.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/tv/main/TvProfileGroup.kt:116:17 'when' is exhaustive so 'else' is redundant here.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/tv/main/TvProfileGroup.kt:178:49 Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/ui/tv/main/TvProfileGroup.kt:269:113 Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/util/HttpUtil.kt:131:37 Unnecessary safe call on a receiver of non-null type 'ResponseBody'.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/util/HttpUtil.kt:214:45 Unnecessary safe call on a receiver of non-null type 'ResponseBody'.
+w: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/app/src/main/java/com/v2ray/ang/util/HttpUtil.kt:310:42 Elvis operator (?:) always returns the left operand of non-nullable type 'ResponseBody'.
+
+> Task :app:compilePlaystoreReleaseJavaWithJavac
+> Task :app:dexBuilderPlaystoreRelease
+> Task :app:generatePlaystoreReleaseAssets UP-TO-DATE
+> Task :app:mergePlaystoreReleaseGlobalSynthetics
+> Task :app:mergePlaystoreReleaseAssets
+> Task :app:extractPlaystoreReleaseVersionControlInfo
+> Task :app:extractProguardFiles
+> Task :app:compressPlaystoreReleaseAssets
+> Task :app:generatePlaystoreReleaseLintVitalReportModel
+> Task :app:mergeDexPlaystoreRelease
+> Task :app:compressPlaystoreReleaseJavaRes
+> Task :app:mergePlaystoreReleaseJavaResource
+> Task :app:collectPlaystoreReleaseDependencies
+> Task :app:sdkPlaystoreReleaseDependencyData
+> Task :app:validateSigningPlaystoreRelease
+> Task :app:writePlaystoreReleaseAppMetadata
+> Task :app:writePlaystoreReleaseSigningConfigVersions
+> Task :app:optimizePlaystoreReleaseResources
+> Task :app:l8DexDesugarLibPlaystoreRelease
+> Task :app:lintVitalAnalyzePlaystoreRelease
+> Task :app:compilePlaystoreReleaseArtProfile
+> Task :app:lintVitalReportPlaystoreRelease
+> Task :app:lintVitalPlaystoreRelease
+> Task :app:packagePlaystoreRelease
+> Task :app:createPlaystoreReleaseApkListingFileRedirect
+> Task :app:assemblePlaystoreRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/v2rayNGSm/v2rayNGSm/V2rayNG/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 3m 6s
+55 actionable tasks: 55 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.3/userguide/configuration_cache_enabling.html
